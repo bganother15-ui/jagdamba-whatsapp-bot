@@ -26,5 +26,7 @@ def webhook():
         return 'EVENT_RECEIVED', 200
 
 if __name__ == '__main__':
-    # Runs the server on port 5000
-    app.run(port=5000, debug=True)
+    import os
+    # Render provides a PORT environment variable
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
